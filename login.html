@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body{
+    background:#617bff;
+    font-family:Segoe UI;
+}
+
+.form-box{
+    width:320px;
+    margin:120px auto;
+    padding:25px;
+    background:#a1fcf6;
+    border:8px outset #4630ed;
+    border-radius:8px;
+}
+
+h2{text-align:center;margin-bottom:20px;}
+
+.form-group{margin-bottom:15px;}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#4461f3;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{background:#2f4bd1;}
+
+.captcha{font-weight:bold;margin:10px 0;}
+</style>
+</head>
+
+<body>
+
+<form class="form-box" onsubmit="return login()">
+
+<h2>Student Login</h2>
+
+<div class="form-group">
+<label for="user">Username</label>
+<input type="text" id="user" required>
+</div>
+
+<div class="form-group">
+<label for="pass">Password</label>
+<input type="password" id="pass" required>
+</div>
+
+<div class="form-group">
+<label>Captcha</label>
+<p id="cap" class="captcha"></p>
+<input type="text" id="ans" required placeholder="Enter answer">
+</div>
+
+<button type="submit">Login</button>
+
+</form>
+
+<script>
+let a=Math.floor(Math.random()*10);
+let b=Math.floor(Math.random()*10);
+document.getElementById("cap").innerHTML=`${a} × ${b}`;
+
+function login(){
+
+let storedUser = localStorage.getItem("u");
+let storedPass = localStorage.getItem("p");
+
+if(parseInt(document.getElementById("ans").value)!==a*b){
+    alert("Wrong Captcha");
+    return false;
+}
+
+if(!storedUser || !storedPass){
+    alert("Please Signup First!");
+    return false;
+}
+
+if(document.getElementById("user").value === storedUser &&
+   document.getElementById("pass").value === storedPass){
+    alert("Login Successful!");
+    window.location.href="index.html";
+    return false;
+}
+
+alert("Invalid Username or Password");
+return false;
+}
+</script>
+
+</body>
+</html>
